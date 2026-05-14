@@ -1,0 +1,103 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-seed-users
+      author: codex
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, value: "10000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, value: "10000000-0000-0000-0000-000000000002" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, value: "10000000-0000-0000-0000-000000000003" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+        - insert:
+            tableName: users
+            columns:
+              - column: { name: id, value: "10000000-0000-0000-0000-000000000004" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+        - insert:
+            tableName: user_roles
+            columns:
+              - column: { name: user_id, value: "10000000-0000-0000-0000-000000000001" }
+              - column: { name: role_name, value: "ADMIN" }
+        - insert:
+            tableName: user_roles
+            columns:
+              - column: { name: user_id, value: "10000000-0000-0000-0000-000000000002" }
+              - column: { name: role_name, value: "WAREHOUSE_ADMIN" }
+        - insert:
+            tableName: user_roles
+            columns:
+              - column: { name: user_id, value: "10000000-0000-0000-0000-000000000003" }
+              - column: { name: role_name, value: "MANAGER" }
+        - insert:
+            tableName: user_roles
+            columns:
+              - column: { name: user_id, value: "10000000-0000-0000-0000-000000000004" }
+              - column: { name: role_name, value: "USER" }
+
+  - changeSet:
+      id: 002-seed-orders
+      author: codex
+      changes:
+        - insert:
+            tableName: order_customs
+            columns:
+              - column: { name: id, value: "40000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:15:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:15:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: client_id, value: "10000000-0000-0000-0000-000000000004" }
+              - column: { name: manager_id, value: "10000000-0000-0000-0000-000000000003" }
+              - column: { name: car_model_id, value: "20000000-0000-0000-0000-000000000001" }
+              - column: { name: status, value: "CREATED" }
+        - insert:
+            tableName: order_custom_selected_parts
+            columns:
+              - column: { name: order_custom_id, value: "40000000-0000-0000-0000-000000000001" }
+              - column: { name: part_type, value: "AUDIO" }
+              - column: { name: part_id, value: "70000000-0000-0000-0000-000000000004" }
+        - insert:
+            tableName: order_custom_selected_parts
+            columns:
+              - column: { name: order_custom_id, value: "40000000-0000-0000-0000-000000000001" }
+              - column: { name: part_type, value: "SEAT" }
+              - column: { name: part_id, value: "70000000-0000-0000-0000-000000000005" }
+        - insert:
+            tableName: order_test_drive
+            columns:
+              - column: { name: id, value: "50000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: client_id, value: "10000000-0000-0000-0000-000000000004" }
+              - column: { name: car_id, value: "30000000-0000-0000-0000-000000000001" }
+              - column: { name: test_drive_datetime, valueDate: "2026-05-01T14:00:00" }
+        - insert:
+            tableName: order_stocks
+            columns:
+              - column: { name: id, value: "60000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:30:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:30:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: client_id, value: "10000000-0000-0000-0000-000000000004" }
+              - column: { name: manager_id, value: "10000000-0000-0000-0000-000000000003" }
+              - column: { name: car_id, value: "30000000-0000-0000-0000-000000000003" }
+              - column: { name: status, value: "PAID" }
+

@@ -1,0 +1,386 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-car-models
+      author: codex
+      changes:
+        - createTable:
+            tableName: car_models
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_car_models
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: removed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: brand
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_currency
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 002-create-cars
+      author: codex
+      changes:
+        - createTable:
+            tableName: cars
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_cars
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: removed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: model_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: body
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fuel
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: drive
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: gearbox
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_currency
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: engine_power
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+              - column:
+                  name: engine_volume
+                  type: DOUBLE PRECISION
+                  constraints:
+                    nullable: false
+              - column:
+                  name: color
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: test_drive_availability
+                  type: VARCHAR(50)
+                  defaultValue: AVAILABLE
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: cars
+            baseColumnNames: model_id
+            referencedTableName: car_models
+            referencedColumnNames: id
+            constraintName: fk_cars_model
+        - createIndex:
+            tableName: cars
+            indexName: idx_cars_model_id
+            columns:
+              - column:
+                  name: model_id
+
+  - changeSet:
+      id: 003-create-car-parts
+      author: codex
+      changes:
+        - createTable:
+            tableName: car_parts
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_car_parts
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: removed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: car_id
+                  type: UUID
+              - column:
+                  name: model_id
+                  type: UUID
+              - column:
+                  name: part_type
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price_currency
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: car_parts
+            baseColumnNames: car_id
+            referencedTableName: cars
+            referencedColumnNames: id
+            constraintName: fk_car_parts_car
+        - addForeignKeyConstraint:
+            baseTableName: car_parts
+            baseColumnNames: model_id
+            referencedTableName: car_models
+            referencedColumnNames: id
+            constraintName: fk_car_parts_model
+        - createIndex:
+            tableName: car_parts
+            indexName: idx_car_parts_car_id
+            columns:
+              - column:
+                  name: car_id
+        - createIndex:
+            tableName: car_parts
+            indexName: idx_car_parts_model_id
+            columns:
+              - column:
+                  name: model_id
+
+  - changeSet:
+      id: 004-create-car-part-compatible-with
+      author: codex
+      changes:
+        - createTable:
+            tableName: car_part_compatible_with
+            columns:
+              - column:
+                  name: car_part_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: compatible_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: car_part_compatible_with
+            columnNames: car_part_id, compatible_id
+            constraintName: pk_car_part_compatible_with
+        - addForeignKeyConstraint:
+            baseTableName: car_part_compatible_with
+            baseColumnNames: car_part_id
+            referencedTableName: car_parts
+            referencedColumnNames: id
+            constraintName: fk_car_part_compatible_with_part
+            onDelete: CASCADE
+
+  - changeSet:
+      id: 005-create-assembly-orders
+      author: codex
+      changes:
+        - createTable:
+            tableName: assembly_orders
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_assembly_orders
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+              - column:
+                  name: removed
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source_order_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: source_order_type
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: car_id
+                  type: UUID
+              - column:
+                  name: model_id
+                  type: UUID
+              - column:
+                  name: assignee_id
+                  type: UUID
+              - column:
+                  name: status
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: assembly_orders
+            baseColumnNames: car_id
+            referencedTableName: cars
+            referencedColumnNames: id
+            constraintName: fk_assembly_orders_car
+        - addForeignKeyConstraint:
+            baseTableName: assembly_orders
+            baseColumnNames: model_id
+            referencedTableName: car_models
+            referencedColumnNames: id
+            constraintName: fk_assembly_orders_model
+        - sql:
+            dbms: postgresql
+            sql: >
+              ALTER TABLE assembly_orders
+              ADD CONSTRAINT chk_assembly_orders_vehicle_reference
+              CHECK (car_id IS NOT NULL OR model_id IS NOT NULL)
+        - createIndex:
+            tableName: assembly_orders
+            indexName: idx_assembly_orders_source_order
+            columns:
+              - column:
+                  name: source_order_id
+              - column:
+                  name: source_order_type
+        - createIndex:
+            tableName: assembly_orders
+            indexName: idx_assembly_orders_car_id
+            columns:
+              - column:
+                  name: car_id
+        - createIndex:
+            tableName: assembly_orders
+            indexName: idx_assembly_orders_model_id
+            columns:
+              - column:
+                  name: model_id
+
+  - changeSet:
+      id: 006-create-assembly-order-required-parts
+      author: codex
+      changes:
+        - createTable:
+            tableName: assembly_order_required_parts
+            columns:
+              - column:
+                  name: assembly_order_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: part_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: assembly_order_required_parts
+            columnNames: assembly_order_id, part_id
+            constraintName: pk_assembly_order_required_parts
+        - addForeignKeyConstraint:
+            baseTableName: assembly_order_required_parts
+            baseColumnNames: assembly_order_id
+            referencedTableName: assembly_orders
+            referencedColumnNames: id
+            constraintName: fk_assembly_order_required_parts_order
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: assembly_order_required_parts
+            baseColumnNames: part_id
+            referencedTableName: car_parts
+            referencedColumnNames: id
+            constraintName: fk_assembly_order_required_parts_part
+        - createIndex:
+            tableName: assembly_order_required_parts
+            indexName: idx_assembly_order_required_parts_part_id
+            columns:
+              - column:
+                  name: part_id

@@ -1,0 +1,4 @@
+rootProject.name = 'camel-1984'
+
+include 'order-service'
+include 'storage-service'

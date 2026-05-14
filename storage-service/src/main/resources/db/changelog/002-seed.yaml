@@ -1,0 +1,214 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-seed-car-models
+      author: codex
+      changes:
+        - insert:
+            tableName: car_models
+            columns:
+              - column: { name: id, value: "20000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: brand, value: "Mercedes-Benz" }
+              - column: { name: name, value: "GLE" }
+              - column: { name: price_amount, valueNumeric: 70000.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_models
+            columns:
+              - column: { name: id, value: "20000000-0000-0000-0000-000000000002" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: brand, value: "BMW" }
+              - column: { name: name, value: "M5" }
+              - column: { name: price_amount, valueNumeric: 60000.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_models
+            columns:
+              - column: { name: id, value: "20000000-0000-0000-0000-000000000003" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:00:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: brand, value: "Audi" }
+              - column: { name: name, value: "A8" }
+              - column: { name: price_amount, valueNumeric: 50000.00 }
+              - column: { name: price_currency, value: "EUR" }
+
+  - changeSet:
+      id: 002-seed-cars
+      author: codex
+      changes:
+        - insert:
+            tableName: cars
+            columns:
+              - column: { name: id, value: "30000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:10:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:10:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000001" }
+              - column: { name: body, value: "SUV" }
+              - column: { name: fuel, value: "DIESEL" }
+              - column: { name: drive, value: "AWD" }
+              - column: { name: gearbox, value: "AUTOMATIC" }
+              - column: { name: price_amount, valueNumeric: 73500.00 }
+              - column: { name: price_currency, value: "EUR" }
+              - column: { name: engine_power, valueNumeric: 286.0 }
+              - column: { name: engine_volume, valueNumeric: 3.0 }
+              - column: { name: color, value: "BLACK" }
+              - column: { name: test_drive_availability, value: "AVAILABLE" }
+        - insert:
+            tableName: cars
+            columns:
+              - column: { name: id, value: "30000000-0000-0000-0000-000000000002" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:10:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:10:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000002" }
+              - column: { name: body, value: "SUV" }
+              - column: { name: fuel, value: "GASOLINE" }
+              - column: { name: drive, value: "AWD" }
+              - column: { name: gearbox, value: "AUTOMATIC" }
+              - column: { name: price_amount, valueNumeric: 75800.00 }
+              - column: { name: price_currency, value: "EUR" }
+              - column: { name: engine_power, valueNumeric: 340.0 }
+              - column: { name: engine_volume, valueNumeric: 3.0 }
+              - column: { name: color, value: "WHITE" }
+              - column: { name: test_drive_availability, value: "AVAILABLE" }
+        - insert:
+            tableName: cars
+            columns:
+              - column: { name: id, value: "30000000-0000-0000-0000-000000000003" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:10:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:10:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000003" }
+              - column: { name: body, value: "COUPE" }
+              - column: { name: fuel, value: "GASOLINE" }
+              - column: { name: drive, value: "FWD" }
+              - column: { name: gearbox, value: "AUTOMATIC" }
+              - column: { name: price_amount, valueNumeric: 62800.00 }
+              - column: { name: price_currency, value: "EUR" }
+              - column: { name: engine_power, valueNumeric: 245.0 }
+              - column: { name: engine_volume, valueNumeric: 2.0 }
+              - column: { name: color, value: "GRAY" }
+              - column: { name: test_drive_availability, value: "NOT_AVAILABLE" }
+
+  - changeSet:
+      id: 003-seed-car-parts
+      author: codex
+      changes:
+        - insert:
+            tableName: car_parts
+            columns:
+              - column: { name: id, value: "70000000-0000-0000-0000-000000000001" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000002" }
+              - column: { name: part_type, value: "ENGINE" }
+              - column: { name: name, value: "BMW M5 Base Engine" }
+              - column: { name: price_amount, valueNumeric: 15000.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_parts
+            columns:
+              - column: { name: id, value: "70000000-0000-0000-0000-000000000002" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000002" }
+              - column: { name: part_type, value: "WHEEL" }
+              - column: { name: name, value: "BMW M5 Standard Wheel Set" }
+              - column: { name: price_amount, valueNumeric: 2200.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_parts
+            columns:
+              - column: { name: id, value: "70000000-0000-0000-0000-000000000003" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: car_id, value: "30000000-0000-0000-0000-000000000001" }
+              - column: { name: part_type, value: "INTERIOR" }
+              - column: { name: name, value: "Black Leather Interior" }
+              - column: { name: price_amount, valueNumeric: 3500.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_parts
+            columns:
+              - column: { name: id, value: "70000000-0000-0000-0000-000000000004" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000001" }
+              - column: { name: part_type, value: "AUDIO" }
+              - column: { name: name, value: "Harman Kardon Audio System" }
+              - column: { name: price_amount, valueNumeric: 1800.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_parts
+            columns:
+              - column: { name: id, value: "70000000-0000-0000-0000-000000000005" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000001" }
+              - column: { name: part_type, value: "SEAT" }
+              - column: { name: name, value: "Comfort Front Seats" }
+              - column: { name: price_amount, valueNumeric: 2400.00 }
+              - column: { name: price_currency, value: "EUR" }
+
+  - changeSet:
+      id: 004-seed-car-part-compatible-with
+      author: codex
+      changes:
+        - insert:
+            tableName: car_part_compatible_with
+            columns:
+              - column: { name: car_part_id, value: "70000000-0000-0000-0000-000000000001" }
+              - column: { name: compatible_id, value: "20000000-0000-0000-0000-000000000002" }
+        - insert:
+            tableName: car_part_compatible_with
+            columns:
+              - column: { name: car_part_id, value: "70000000-0000-0000-0000-000000000002" }
+              - column: { name: compatible_id, value: "20000000-0000-0000-0000-000000000002" }
+        - insert:
+            tableName: car_part_compatible_with
+            columns:
+              - column: { name: car_part_id, value: "70000000-0000-0000-0000-000000000004" }
+              - column: { name: compatible_id, value: "20000000-0000-0000-0000-000000000001" }
+        - insert:
+            tableName: car_part_compatible_with
+            columns:
+              - column: { name: car_part_id, value: "70000000-0000-0000-0000-000000000005" }
+              - column: { name: compatible_id, value: "20000000-0000-0000-0000-000000000001" }
+
+  - changeSet:
+      id: 005-fix-seed-car-part-compatibility
+      author: codex
+      changes:
+        - insert:
+            tableName: car_part_compatible_with
+            columns:
+              - column: { name: car_part_id, value: "70000000-0000-0000-0000-000000000003" }
+              - column: { name: compatible_id, value: "20000000-0000-0000-0000-000000000001" }
+        - insert:
+            tableName: car_parts
+            columns:
+              - column: { name: id, value: "70000000-0000-0000-0000-000000000006" }
+              - column: { name: created_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: updated_at, valueDate: "2026-04-29T10:20:00" }
+              - column: { name: removed, valueBoolean: false }
+              - column: { name: model_id, value: "20000000-0000-0000-0000-000000000003" }
+              - column: { name: part_type, value: "ENGINE" }
+              - column: { name: name, value: "Audi A8 Base Engine" }
+              - column: { name: price_amount, valueNumeric: 12000.00 }
+              - column: { name: price_currency, value: "EUR" }
+        - insert:
+            tableName: car_part_compatible_with
+            columns:
+              - column: { name: car_part_id, value: "70000000-0000-0000-0000-000000000006" }
+              - column: { name: compatible_id, value: "20000000-0000-0000-0000-000000000003" }

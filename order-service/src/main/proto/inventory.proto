@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package org.example.grpc;
+
+option java_multiple_files = true;
+option java_package = "org.example.grpc";
+option java_outer_classname = "InventoryProto";
+
+import "google/protobuf/empty.proto";
+
+service InventoryService {
+  rpc GetAvailableCars (google.protobuf.Empty) returns (CarListResponse);
+  rpc GetCarById (GetCarRequest) returns (CarResponse);
+}
+
+message GetCarRequest {
+  string id = 1;
+}
+
+message CarListResponse {
+  repeated CarResponse cars = 1;
+}
+
+message CarResponse {
+  string id = 1;
+  string brand = 2;
+  string model_name = 3;
+  double price = 4;
+  string body = 5;
+  string fuel = 6;
+  int32 engine_power = 7;
+  double engine_volume = 8;
+  string gearbox = 9;
+  string drive = 10;
+  string color = 11;
+  string test_drive_availability = 12;
+}

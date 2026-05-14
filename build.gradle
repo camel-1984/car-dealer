@@ -1,0 +1,14 @@
+plugins {
+    id 'base'
+    id 'idea'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+description = 'Workspace root for the extracted microservices.'
+
+allprojects {
+    repositories {
+        mavenCentral()
+    }
+}
