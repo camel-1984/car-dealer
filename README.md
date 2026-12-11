@@ -1,47 +1,33 @@
-## Основные технологии
-- **Язык программирования:** Java 21
-- **Фреймворк:** Spring Boot 3.5.0
-- **Базы данных:** PostgreSQL 16
-- **Межсервисное взаимодействие:** gRPC
-- **Брокер сообщений:** RabbitMQ
-- **Безопасность:** Keycloak (OAuth2 Resource Server, JWT)
-- **Миграции БД:** Liquibase
-- **Контейнеризация:** Docker & Docker Compose
-- **Тестирование:** JUnit 5, Testcontainers
+# Car Dealer
 
-## Архитектура
-Проект состоит из двух основных микросервисов:
+Микросервисный бэкенд автосалона на Java. При оформлении заказа сервис заказов проверяет автомобиль в каталоге по gRPC. После оплаты склад получает событие через RabbitMQ и сообщает, может ли выполнить заказ.
 
-1.  **Order Service (Порт 8081):**
-    - Управляет жизненным циклом заказов.
-    - Взаимодействует со `Storage Service` через gRPC.
-    - Реализует паттерн **Transactional Outbox** для публикации событий в RabbitMQ.
-2.  **Storage Service (Порт 8082, gRPC 9090):**
-    - Управляет инвентарем и хранением товаров.
-    - Предоставляет gRPC API для других сервисов.
-    - Обрабатывает события из RabbitMQ.
+Код разделён на сценарии, доменные модели и адаптеры.
 
-## Быстрый запуск
+## Как проходит запрос
 
-### Требования
-- Docker и Docker Compose
-- JDK 21
+Order Service проверяет JWT от Keycloak и разрешение на `POST /orders/stock`. Сценарий через [клиент gRPC](order-service/src/main/java/org/example/orderservice/adapters/out/grpc/) проверяет наличие автомобиля в Storage Service и сохраняет заказ со статусом `CREATED` в PostgreSQL. Каталог принадлежит Storage Service, который предоставляет [контракт gRPC](storage-service/src/main/proto/inventory.proto). Отдельно при переходе заказа в `PAID` Order Service сохраняет событие в outbox в той же транзакции. Фоновый обработчик публикует его в RabbitMQ, а Storage Service возвращает решение по наличию.
 
-### Запуск инфраструктуры
+## Запуск
+
+Нужны Docker с Compose, JDK 21 для Gradle и `jq` для примера.
+
 ```bash
-docker-compose up -d
-```
-
-### Документация API (Swagger)
-- Order Service: http://localhost:8081/swagger-ui.html
-- Storage Service: http://localhost:8082/swagger-ui.html
-
-## Сборка и тестирование
-Сборка проекта:
-```bash
+docker compose up -d --build
 ./gradlew build
 ```
-Запуск интеграционных тестов:
+
+Создание заказа на автомобиль из начальных данных Liquibase. `client` и `password` заданы в демонстрационном realm.
+
 ```bash
-./gradlew integrationTest
+TOKEN=$(curl -fsS localhost:8080/realms/camel-1984/protocol/openid-connect/token \
+  -d grant_type=password -d client_id=camel-app -d username=client -d password=password \
+  | jq -er .access_token)
+curl -fsS -X POST localhost:8081/orders/stock \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"carId":"30000000-0000-0000-0000-000000000001"}' | jq
 ```
+
+Ожидаемый ответ — HTTP `201` с `id`, `carId` и `status: CREATED`. Описание API — в [Order Service](http://localhost:8081/swagger-ui/index.html) и [Storage Service](http://localhost:8082/swagger-ui/index.html).
+
+`./gradlew integrationTest` запускает тесты JUnit 5 и Testcontainers. [Сценарии Order Service](order-service/src/integrationTest/) проверяют каталог gRPC и обработку заказов, [сценарии Storage Service](storage-service/src/integrationTest/) проверяют складской gRPC API.
